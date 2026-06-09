@@ -1,0 +1,22 @@
+services:
+
+  backend:
+    build: ./backend
+    container_name: lcd_backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend/app/uploads:/app/app/uploads
+      - ./backend/app/database:/app/app/database
+    environment:
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: lcd_frontend
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+    restart: unless-stopped
